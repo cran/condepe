@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Primeiros passos</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Primeiros passos</h1>
+
+
+
+<p>O <strong>Observatório de Pernambuco</strong> é a base de dados
+estatísticos da Condepe/Fidem, a Agência Estadual de Planejamento e
+Pesquisas de Pernambuco. Ele reúne séries do IBGE, dos ministérios da
+Saúde, da Educação, do Trabalho e da Fazenda, da Justiça Eleitoral, de
+órgãos estaduais e de outras fontes, para os 185 municípios de
+Pernambuco e para o Estado. A consulta pelo navegador fica em <a href="https://cf.pe.gov.br/observatorio" class="uri">https://cf.pe.gov.br/observatorio</a>; os arquivos
+completos, em <a href="https://cf.pe.gov.br/observatorio/dados/atual/" class="uri">https://cf.pe.gov.br/observatorio/dados/atual/</a>.</p>
+<p>Todas as fontes são publicadas no <strong>mesmo formato
+longo</strong> — uma observação por linha, 15 colunas —, e por isso meia
+dúzia de funções dá conta de todas:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Função</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>condepe_catalog()</code></td>
+<td>o que existe: as fontes, com tema, período e tamanho</td>
+</tr>
+<tr class="even">
+<td><code>condepe_indicators()</code></td>
+<td>os indicadores de uma fonte</td>
+</tr>
+<tr class="odd">
+<td><code>condepe_series()</code></td>
+<td>a série de um indicador, filtrada por município e ano</td>
+</tr>
+<tr class="even">
+<td><code>condepe_data()</code></td>
+<td>uma fonte inteira</td>
+</tr>
+<tr class="odd">
+<td><code>condepe_localities()</code></td>
+<td>os municípios e seus códigos IBGE</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(condepe)</span></code></pre></div>
+<div id="o-que-existe" class="section level2">
+<h2>O que existe</h2>
+<p><code>condepe_catalog()</code> devolve uma linha por fonte. A relação
+completa, agrupada por eixo e tema, está na vignette
+<code>vignette(&quot;fontes&quot;, package = &quot;condepe&quot;)</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>cat <span class="ot">&lt;-</span> <span class="fu">condepe_catalog</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>cat[, <span class="fu">c</span>(<span class="st">&quot;id_fonte&quot;</span>, <span class="st">&quot;tema&quot;</span>, <span class="st">&quot;indicadores&quot;</span>, <span class="st">&quot;ano_inicio&quot;</span>, <span class="st">&quot;ano_fim&quot;</span>)]</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 75 × 5</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;   id_fonte                 tema               indicadores ano_inicio ano_fim</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                    &lt;chr&gt;                    &lt;int&gt;      &lt;int&gt;   &lt;int&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 1 sidra_populacao_estimada Demografia                   1       2001    2026</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 2 sidra_pib_municipal      PIB                          7       2002    2023</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 3 sidra_censo_2022         Demografia                   3       2022    2022</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 4 sidra_area_densidade     Posição e Extensão           2       2010    2010</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 5 sidra_pam                Agropecuária               243       2020    2025</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 6 sidra_ppm_rebanho        Agropecuária                10       2020    2025</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; # ℹ 69 more rows</span></span></code></pre></div>
+<p>O catálogo é versionado: cada publicação do Observatório tem uma
+versão, e a citação a usar acompanha o resultado.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">attr</span>(cat, <span class="st">&quot;version&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;2026-11-05_171049&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">attr</span>(cat, <span class="st">&quot;citation&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Condepe/Fidem, Observatório de Pernambuco — Base de Dados do Estado, version 2026-11-05_171049, https://cf.pe.gov.br/observatorio (CC BY 4.0).&quot;</span></span></code></pre></div>
+<p>Quantas fontes há em cada eixo, e quantos indicadores:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">aggregate</span>(<span class="fu">cbind</span>(<span class="at">fontes =</span> <span class="dv">1</span>, indicadores) <span class="sc">~</span> eixo, <span class="at">data =</span> cat, <span class="at">FUN =</span> sum)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;             eixo fontes indicadores</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; 1       Economia     26       89374</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; 2 Infraestrutura      2          29</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 3         Social     44       15060</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 4     Território      3        9034</span></span></code></pre></div>
+<p>Para achar uma fonte por assunto, filtre o catálogo como qualquer
+tabela:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>cat[cat<span class="sc">$</span>tema <span class="sc">==</span> <span class="st">&quot;Saúde&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;id_fonte&quot;</span>, <span class="st">&quot;descricao&quot;</span>)]</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 9 × 2</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;   id_fonte                    </span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                       </span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 1 datasus_sim                 </span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 2 datasus_sinasc              </span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 3 datasus_mortalidade_infantil</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 4 datasus_estabelecimentos    </span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 5 datasus_profissionais       </span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 6 datasus_leitos              </span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; 7 datasus_equipamentos        </span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; 8 datasus_equipes             </span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; 9 datasus_internacoes         </span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;   descricao                                                                     </span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                                                                         </span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; 1 Óbitos por residência (total, infantis, por causa e sexo) e por ocorrência    </span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; 2 Nascidos vivos por residência (sexo, parto, peso, idade da mãe, pré-natal, pr…</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; 3 Taxa de mortalidade infantil (óbitos de menores de 1 ano por mil nascidos viv…</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; 4 Estabelecimentos de saúde por tipo de unidade                                 </span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; 5 Vínculos de profissionais de saúde por ocupação (CBO); um profissional em doi…</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 6 Leitos existentes, SUS e contratados por tipo; leitos de UTI por grupo (adult…</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 7 Equipamentos de saúde em uso: total e grupos (tomógrafo, ressonância, mamógra…</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; 8 Equipes de saúde ativas em dezembro, total e por tipo (CNES-EP)               </span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; 9 Internações hospitalares do SUS: mensais por especialidade (local de internaç…</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a>cat[<span class="fu">grepl</span>(<span class="st">&quot;escola|ensino|IDEB&quot;</span>, cat<span class="sc">$</span>descricao, <span class="at">ignore.case =</span> <span class="cn">TRUE</span>), <span class="fu">c</span>(<span class="st">&quot;id_fonte&quot;</span>, <span class="st">&quot;descricao&quot;</span>)]</span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a><span class="co">#&gt;    id_fonte                             </span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;                                </span></span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="co">#&gt;  1 mte_rais                             </span></span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt;  2 mte_rais_historica                   </span></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co">#&gt;  3 inep_complexidade_de_gestao_da_escola</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a><span class="co">#&gt;  4 inep_taxas_de_rendimento_escolar     </span></span>
+<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a><span class="co">#&gt;  5 inep_remuneracao_media_dos_docentes  </span></span>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a><span class="co">#&gt;  6 inep_ideb_anos_iniciais              </span></span>
+<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a><span class="co">#&gt;  7 inep_ideb_anos_finais                </span></span>
+<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a><span class="co">#&gt;  8 inep_ideb_ensino_medio               </span></span>
+<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a><span class="co">#&gt;  9 inep_censo_escolar                   </span></span>
+<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a><span class="co">#&gt; 10 tse_perfil_eleitorado                </span></span>
+<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a><span class="co">#&gt;    descricao                                                                    </span></span>
+<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;                                                                        </span></span>
+<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a><span class="co">#&gt;  1 Vínculos formais ativos em 31/12 por município: total, sexo, escolaridade, f…</span></span>
+<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a><span class="co">#&gt;  2 RAIS histórica 1985–2017 por município: vínculos, admissões, desligamentos e…</span></span>
+<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a><span class="co">#&gt;  3 Indicador de complexidade de gestão da escola                                </span></span>
+<span id="cb5-44"><a href="#cb5-44" tabindex="-1"></a><span class="co">#&gt;  4 Taxas de rendimento escolar (aprovação, reprovação e abandono)               </span></span>
+<span id="cb5-45"><a href="#cb5-45" tabindex="-1"></a><span class="co">#&gt;  5 Remuneração média dos docentes da educação básica (RAIS × Censo Escolar)     </span></span>
+<span id="cb5-46"><a href="#cb5-46" tabindex="-1"></a><span class="co">#&gt;  6 IDEB por município - anos iniciais do ensino fundamental                     </span></span>
+<span id="cb5-47"><a href="#cb5-47" tabindex="-1"></a><span class="co">#&gt;  7 IDEB por município - anos finais do ensino fundamental                       </span></span>
+<span id="cb5-48"><a href="#cb5-48" tabindex="-1"></a><span class="co">#&gt;  8 IDEB por município - ensino médio                                            </span></span>
+<span id="cb5-49"><a href="#cb5-49" tabindex="-1"></a><span class="co">#&gt;  9 Censo Escolar: matrículas, docentes, turmas, salas, equipamentos e profissio…</span></span>
+<span id="cb5-50"><a href="#cb5-50" tabindex="-1"></a><span class="co">#&gt; 10 Perfil do eleitorado por município: gênero, faixa etária, escolaridade, esta…</span></span></code></pre></div>
+</div>
+<div id="os-indicadores-de-uma-fonte" class="section level2">
+<h2>Os indicadores de uma fonte</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">condepe_indicators</span>(<span class="st">&quot;datasus_mortalidade_infantil&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 8</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt;   indicador_base                                        unidade               </span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;                                                 &lt;chr&gt;                 </span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1 Taxa de mortalidade infantil (por mil nascidos vivos) Por mil nascidos vivos</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt;   natureza mensal observacoes localidades ano_inicio ano_fim</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;    &lt;lgl&gt;        &lt;int&gt;       &lt;int&gt;      &lt;int&gt;   &lt;int&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; 1 estoque  FALSE         1480         185       2017    2024</span></span></code></pre></div>
+<p>Fontes grandes têm centenas de indicadores; procure pelo nome:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>ind <span class="ot">&lt;-</span> <span class="fu">condepe_indicators</span>(<span class="st">&quot;datasus_sinasc&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>ind<span class="sc">$</span>indicador_base</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;Nascidos vivos por ocorrência - Total&quot;                            </span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;  [2] &quot;Nascidos vivos por residência - Baixo peso (&lt; 2.500g)&quot;            </span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;Nascidos vivos por residência - Homens&quot;                           </span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;Nascidos vivos por residência - Mães adolescentes (&lt; 20 anos)&quot;    </span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;Nascidos vivos por residência - Mulheres&quot;                         </span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;Nascidos vivos por residência - Parto cesáreo&quot;                    </span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;Nascidos vivos por residência - Parto vaginal&quot;                    </span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  [8] &quot;Nascidos vivos por residência - Pré-natal com 7 ou mais consultas&quot;</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;Nascidos vivos por residência - Prematuros (&lt; 37 semanas)&quot;        </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; [10] &quot;Nascidos vivos por residência - Total&quot;</span></span></code></pre></div>
+<p>A coluna <code>natureza</code> diz como somar no tempo:
+<code>estoque</code> é uma foto (população, leitos em dezembro) e não se
+soma entre anos; <code>fluxo</code> é o que aconteceu no período
+(nascimentos, internações) e se soma.</p>
+</div>
+<div id="uma-série" class="section level2">
+<h2>Uma série</h2>
+<p><code>condepe_series()</code> filtra uma fonte por indicador e, se
+pedido, por código IBGE — 7 dígitos para município, <code>&quot;26&quot;</code>
+para o Estado — e por ano. A população do Recife (2611606):</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>recife <span class="ot">&lt;-</span> <span class="fu">condepe_series</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="st">&quot;sidra_populacao_estimada&quot;</span>, <span class="st">&quot;Populacao residente estimada&quot;</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">code =</span> <span class="st">&quot;2611606&quot;</span>, <span class="at">years =</span> <span class="dv">2010</span><span class="sc">:</span><span class="dv">2026</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>recife[, <span class="fu">c</span>(<span class="st">&quot;nm_municipio&quot;</span>, <span class="st">&quot;ano&quot;</span>, <span class="st">&quot;valor&quot;</span>, <span class="st">&quot;unidade&quot;</span>)]</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 14 × 4</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;    nm_municipio   ano   valor unidade</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;        &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;  </span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;  1 Recife        2011 1546516 Pessoas</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;  2 Recife        2012 1555039 Pessoas</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;  3 Recife        2013 1599513 Pessoas</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;  4 Recife        2014 1608488 Pessoas</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;  5 Recife        2015 1617183 Pessoas</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;  6 Recife        2016 1625583 Pessoas</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;  7 Recife        2017 1633697 Pessoas</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;  8 Recife        2018 1637834 Pessoas</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt;  9 Recife        2019 1645727 Pessoas</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; 10 Recife        2020 1653461 Pessoas</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; 11 Recife        2021 1661017 Pessoas</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; 12 Recife        2024 1587707 Pessoas</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; 13 Recife        2025 1588376 Pessoas</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; 14 Recife        2026 1588983 Pessoas</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">plot</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  recife<span class="sc">$</span>ano, recife<span class="sc">$</span>valor <span class="sc">/</span> <span class="fl">1e6</span>, <span class="at">type =</span> <span class="st">&quot;b&quot;</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">&quot;#0c2856&quot;</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;milhões de pessoas&quot;</span>, <span class="at">main =</span> <span class="st">&quot;Recife, população estimada&quot;</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>)</span></code></pre></div>
+<div class="figure" style="text-align: center">
+<img role="img" aria-label="plot of chunk populacao-recife" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAFsCAYAAAAT/guXAAAEDmlDQ1BrQ0dDb2xvclNwYWNlR2VuZXJpY1JHQgAAOI2NVV1oHFUUPpu5syskzoPUpqaSDv41lLRsUtGE2uj+ZbNt3CyTbLRBkMns3Z1pJjPj/KRpKT4UQRDBqOCT4P9bwSchaqvtiy2itFCiBIMo+ND6R6HSFwnruTOzu5O4a73L3PnmnO9+595z7t4LkLgsW5beJQIsGq4t5dPis8fmxMQ6dMF90A190C0rjpUqlSYBG+PCv9rt7yDG3tf2t/f/Z+uuUEcBiN2F2Kw4yiLiZQD+FcWyXYAEQfvICddi+AnEO2ycIOISw7UAVxieD/Cyz5mRMohfRSwoqoz+xNuIB+cj9loEB3Pw2448NaitKSLLRck2q5pOI9O9g/t/tkXda8Tbg0+PszB9FN8DuPaXKnKW4YcQn1Xk3HSIry5ps8UQ/2W5aQnxIwBdu7yFcgrxPsRjVXu8HOh0qao30cArp9SZZxDfg3h1wTzKxu5E/LUxX5wKdX5SnAzmDx4A4OIqLbB69yMesE1pKojLjVdoNsfyiPi45hZmAn3uLWdpOtfQOaVmikEs7ovj8hFWpz7EV6mel0L9Xy23FMYlPYZenAx0yDB1/PX6dledmQjikjkXCxqMJS9WtfFCyH9XtSekEF+2dH+P4tzITduTygGfv58a5VCTH5PtXD7EFZiNyUDBhHnsFTBgE0SQIA9pfFtgo6cKGuhooeilaKH41eDs38Ip+f4At1Rq/sjr6NEwQqb/I/DQqsLvaFUjvAx+eWirddAJZnAj1DFJL0mSg/gcIpPkMBkhoyCSJ8lTZIxk0TpKDjXHliJzZPO50dR5ASNSnzeLvIvod0HG/mdkmOC0z8VKnzcQ2M/Yz2vKldduXjp9bleLu0ZWn7vWc+l0JGcaai10yNrUnXLP/8Jf59ewX+c3Wgz+B34Df+vbVrc16zTMVgp9um9bxEfzPU5kPqUtVWxhs6OiWTVW+gIfywB9uXi7CGcGW/zk98k/kmvJ95IfJn/j3uQ+4c5zn3Kfcd+AyF3gLnJfcl9xH3OfR2rUee80a+6vo7EK5mmXUdyfQlrYLTwoZIU9wsPCZEtP6BWGhAlhL3p2N6sTjRdduwbHsG9kq32sgBepc+xurLPW4T9URpYGJ3ym4+8zA05u44QjST8ZIoVtu3qE7fWmdn5LPdqvgcZz8Ww8BWJ8X3w0PhQ/wnCDGd+LvlHs8dRy6bLLDuKMaZ20tZrqisPJ5ONiCq8yKhYM5cCgKOu66Lsc0aYOtZdo5QCwezI4wm9J/v0X23mlZXOfBjj8Jzv3WrY5D+CsA9D7aMs2gGfjve8ArD6mePZSeCfEYt8CONWDw8FXTxrPqx/r9Vt4biXeANh8vV7/+/16ffMD1N8AuKD/A/8leAvFY9bLAAAAOGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAACoAIABAAAAAEAAAKgoAMABAAAAAEAAAFsAAAAAGZJhk8AAEAASURBVHgB7J0FnFTV+8Yfcpelu1sa6VTpFOkSli79KSIp3UhLKyIiIEh3tzTSICBIg6R0wy4x//MevPOf2Z1lZmt24jmfz+zce+7J770788w5531PNJMKYCABEiABEiABEiABEiABJxGI7qR6WA0JkAAJkAAJkAAJkAAJaAIUoHwQSIAESIAESIAESIAEnEqAAtSpuFkZCZAACZAACZAACZAABSifARIgARIgARIgARIgAacSoAB1Km5WRgIkQAIkQAIkQAIkQAHKZ4AESIAESIAESIAESMCpBChAnYqblZEACZAACZAACZAACVCA8hkgARIgARIgARIgARJwKgEKUKfiZmUkQAIkQAIkQAIkQAIUoHwGSIAESIAESIAESIAEnEqAAtSpuFkZCZAACZAACZAACZAABSifARIgARIgARIgARIgAacSoAB1Km5WRgIkQAIkQAIkQAIkQAHKZ4AESIAESIAESIAESMCpBChAnYqblZEACZAACZAACZAACVCA8hkgARIgARIgARIgARJwKgEKUKfiZmUkQAIkQAIkQAIkQAIUoHwGSIAESIAESIAESIAEnEqAAtSpuFkZCZAACZAACZAACZAABSifARIgARIgARIgARIgAacSoAB1Km5WRgIkQAIkQAIkQAIkQAHKZ4AESIAESIAESIAESMCpBChAnYqblZEACZAACZAACZAACVCA8hkgARIgARIgARIgARJwKgEKUKfiZmUkQAIkQAIkQAIkQAIUoHwGSIAESIAESIAESIAEnEqAAtSpuFkZCZAACZAACZAACZAABSifARIgARIgARIgARIgAacSoAB1Km5WRgIkQAIkQAIkQAIkQAHKZ4AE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W70MfpnYC0UK5ozQelgYCZAACZAACZAACUQWAbcVoJEFxNnlPnj4BP/rMhrbdh1GgNqDPVuWdJg4sjNKFMljsynVG32D2MpCvVnDqpj38yD4+sa2mY6RJEACJEACJEACJOCqBChAo/DOvHgRiPR56yCmGs199d9SglNnLqNSnU6YM7W/coNUKljrZv3YT1u0B7vACBIgARIgARIgARJwEwIh+zBykw64czM795mo3UgZ4tOyL22/HonHT55ZRuljcafEQAIkQAIkQAIkQALuTIACNArv3uZtByBO4m0FH59YOHLsjK1LjCMBEiABEiABEiABtyZAARqFty8g4OU7a7d3/Z2ZeZEESIAESIAESIAEXJQABWgU3pjiRXKrKfhoNlsgxkn5875n8xojSYAESIAESIAESMCdCVCARuHdG9y7nZqCN9lswVft6tGfp00yjCQBEiABEiABEnB3AhSgUXgHc2XPiJN75+gW+Pn5IkH8uIij3Cp1bd8Iw/v/LwpbxqpJgARIgARIgARIIPII0A1T5LF1qOT0aVPg/sX1uPjPDTx9+hxZM6dF/Hh+DuVlIhIgARIgARIgARJwRwIUoC5w12S/dnFAz0ACJEACJEACJEAC3kCAAjSMdzkgIABbt27FoUOHwlgCs5FA6AgsX74cfn5+avcr39BlZGoScCKBV69e4erVq8iUKZMTa2VVJBB6Ag8ePECiRIlQunTp0Gd28Rz37t1z8RYCFKBhvEWTJ0/GzJkzETMmEYYRIbOFksD+/fuRPHlyLUJDmZXJScBpBESAnjt3Ds+fP3danayIBMJC4O7du4gVKxZSpEgRluwunadjx47ImzevS7cxmkkFl24hG0cCJKAJfPTRRxg5ciQ+/PBDEiEBlyVw48YNFC5cGNevX3fZNrJhJCAEJk6ciPPnz2PChAkEEgUEaAUfBdBZJQmQAAmQAAmQAAl4MwEKUG++++w7CZAACZAACZAACUQBAQrQKIDOKkmABEiABEiABEjAmwlQgHrz3WffSYAESIAESIAESCAKCFCARgF0VkkCJEACJEACJEAC3kyAAtSb7z77TgIkQAIkQAIkQAJRQIACNAqgs0oSIAESIAESIAES8GYCFKDefPfZdxIgARIgARIgARKIAgJ0RB8F0FklCYSFgDhMTp06NXdCCgs85nEaAdkJ6ezZs8iVK5fT6mRFJBAWArITkmyrnSZNmrBkZ55wEqAADSdAZicBEiABEiABEiABEggdAU7Bh44XU5MACZAACZAACZAACYSTAAVoOAEyOwmQAAmQAAmQAAmQQOgIUICGjhdTkwAJkAAJkAAJkAAJhJMABWg4ATI7CZAACZAACZAACZBA6AhQgIaOF1OTAAmQAAmQAAmQAAmEkwAFaDgBMjsJkAAJkAAJkAAJkEDoCFCAho4XU5MACZAACZAACZAACYSTAAVoOAEyOwmQAAmQAAmQAAmQQOgIUICGjhdTkwAJkAAJkAAJkAAJhJMABWg4ATI7CZAACZAACZAACZBA6AhQgIaOF1OTQIQQePPmjd1yTCaT3TSvX79GYGCg3XRMQAJhIRBRz2lElROWPjCPdxCIqGfMkXK8g2jk95ICNPIZswYS0AROnjyJatWqIUGCBIgTJw6KFCmCTZs2WdF58uQJevTogWzZsiFJkiSoW7cu7t69a5XGOJEPyho1auCzzz4zoszv7dq1Q86cOYO9nj59ak7DAxIIicC8efOQN29e+Pj46Ofw008/xdWrV62SHzlyBE2aNEHixImRJUsWDBkyxOq6nDhSzq+//oqyZcvCz88PxYoVw9atW4OVwwgSsEVAPs+6du2KNGnSIGbMmMiYMSOGDh2KV69eWSW394w5Us6SJUuCfZ7KZ6zEM4SNAAVo2LgxFwmEisC9e/dQqVIl3L59G1OnTsWaNWv0h6YI0kOHDpnL6t27N5YuXYqffvoJq1atwsWLF1GhQgUEHQ0NCAjA//73P6xbt86c1/Jgw4YNyJw5Mxo1amT1ihUrlmUyHpNAMALy3Pn7+2sx+Pvvv2P06NH6GZVn1Rhtf/bsGerXr6/zbtu2DQMGDMCIESOsRKgj5ezYsUP/gGrYsCH27t2LokWL6h9pf/75Z7B2MYIEghL44osvMGPGDHz99df6+WnevDkGDhyIQYMGmZM68ow5Us6ePXsgz33Qz1T58cUQRgLqi42BBEggkgn88ssvMp9u2r9/v7mmR48emeLFi2f66quvdJz60jVFjx7dtHz5cnOaU6dO6XxKaJrjDh48aMqVK5cpUaJEphQpUphatGhhviYHSuzqPErkWsXzhAQcIVClShWT+vFilXTBggX6mdq+fbuO79+/v0mN5JueP39uTjd48GBTsmTJTC9evNBxjpQjz7EaRTWXIQdq5NXUunVrqziekEBQAg8ePNCfl998843VpXr16unPRSPS3jPmaDkVK1Y0tWzZ0iiW7xFAgCOgYRTuzEYCoSFQsGBBTJ48WY/wGPnix48P9YUN9QGoo7Zs2YLYsWPj448/NpLoKZ/s2bNj7dq15rhp06Yhbdq0OHz4sJ76NF/47+DYsWP6SOqUoD4n9Dv/kIAjBGT5xo8//miVVEbTJTx8+FC/b9y4EVWrVoWvr68+lz81a9bEnTt3cODAAR1nrxyZ0lc/sFCnTh1zGXJQq1Ytq+fd6iJPSOA/ArL+XZ5TGb20DPKsPn78GLJEyZFnzJFypHwZlednqiXp8B9TgIafIUsgAbsE5IMr6AelTOlcunQJJUqU0PnPnj2L5MmTaxFqWaCsb/r333/NUTLFJGtHDVFgvvDfgQjQuHHj6ql+Ea9qpBSNGzcOcS1p0Pw8924CagQJavTSCsKcOXP0GrvChQvr+HPnziFdunRWaeRHkYSbN2/qd3vlSBkSjHz6RP2R512WqtAYxCDCd1sEZI28rH+3/ByUZ2b+/Pl6+YiaTYIjz5gj5cgzLc/kmTNnoEZCzWv45TOcIewEKEDDzo45SSDMBGTRe/v27bWxUdu2bXU58qtdPgyDBjHysBSgKVOmDJrE6lwEqJT/119/oU+fPqhevbpeVyprUOXXPgMJhIaArM2UNckdO3bU4lDyquUjwZ5V+aEj4datW/o96J+g5UgZEpImTWqVVJ53eU5DMr6zSswTErAg0K9fP1y7dk2vR5bosD5jQcsxZpVkvbOM2IuhqNQjxnMnTpywaAEPQ0MgZmgSMy0JkED4CYilu0xXnj9/HvKBJpbGEmLEiAH51R40RIsWzWz8EfSarXMxICldujSaNWumL6s1oihZsiQ6dOiAZcuWmY1HbOVlHAlYEhADOfkBU6hQISsDI7E4lufVMshzKi8xkAsabJUjZUgI+swb54bBU9CyeE4CtgiIsdywYcO0FbwxqxSWZ8xWOTKT9P333+uZJGOQQIxAZRZArX3GwoULbTWJcXYIBP+2s5OBl0mABMJOQNbQyRSOuLARS3X5YjdC6tSpcf/+fePU/C5rRMV1k6Oh3P+1d8c4TiRRGIC9JyAlAZGRIXKQEATEHIUIgcQJiACJnAOQIBGSATkpIQRwCILe+kvqp6aHmfGwuy/Zr4N12W73m/1U2L+7q8p371b4XF+Ty6H5YP/8+fP6kFsCZwp8/PjxcO/evTkOOWOQs3TYul2+fPlEX00/zXjjfV897Tg5RrZ9n1/vZ4y0jcAxAjlj+ejRozn7PSuJrNtF+9hpx7l27dq8YrWGzxw/79e3bt3ynrpi/8GtAPoHaF5C4E8Ecjno/v37c9xn1jrMWcntljfLTOLYj33L5fe8AR67ffny5fDt27dfds8ai6edYf1lR3cIDIGMbctkuPTRTDi6dOnSLy758N0OC8mT6/3tmLyzjrOGg/V1a4Hczwf9Psiuz7slsBVIaMzan8+fPz+M1Rm2Tx0u0sfOOk765HoZflsgfXR/JWD7vPbZAgLo2T6eJfCvCOTMUC5lZlbmhw8fDjdv3jxx3Jy5zOX5PL9uX79+nWM579y5sz507m1mEWcB++2WNRl//vz5yxnX7fPaBFaBfIHJDPecqU+/yZeX/Za+mjP42y9LWZM2k9/WiUrnHSchNgt579eyzdnWi/T3/d/m/v9H4OXLlzN8jmXu5hjl/f/5sX3svOPk8nsmkq6TmlInJxTev39fM+P3td0/X+CvLOV0/m72IEDgnwhkseSxtuEch7mOT1qPl1m/GcyeLbcJoW/evJkf5hm/mUubnz59muPr5k6b/+QM1fXr1w+vX7+uR589ezYHyec2NbO809OnT+cl1Fz6X8fY1Qs0CGwEcuZzrPd5yIfyPnym72bh7UzAyFn5hw8fzkXoMxHjwYMHh7Em4/xlmhzumOO8evVq9tWxzui83J/JTk+ePJlnm/JrYDYCpwn8+PHjkLGZY53P2Q/3++XHDTIG9Lw+dsxxskJJhktlImfGiI61bufl/nfv3h3GusyHGzdu7Mu7f4xAAqiNAIH/VuD27dtzIe/xb/LEbRbsXrdxxnMZH/Jzn/GrRct4w1vGbPb16RO32Xe/EP2YQbw8fvx4GWuKzuOMS0TL+BWbZVzeP/F6DxDYCnz//v1E/9z22bEGbe3+9u3bZcxgX8bEo2VcMl/GkjjL+AnE+fyxxxln5Zcxu34ZQWEeJ4uGjy9TVUODwGkCL168OLOvjvH286Xn9bFjjzPC5nLlypWqOYaaLONXlk778zx+hIAzoMekdPsQaBbImnMZW7Qd9H7RPyGziLPOaGZq7s9kXfRY9ifwO4HxGTP72PhgnmebfrfPMY/ljFKWb7p69eoxu9uHwIUF/o0+lv6eYVT5SeN1fOmF/xAvKAEBtCg0CBAgQIAAAQIEOgRMQupQVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESkAALQoNAgQIECBAgACBDgEBtENZDQIECBAgQIAAgRIQQItCgwABAgQIECBAoENAAO1QVoMAAQIECBAgQKAEBNCi0CBAgAABAgQIEOgQEEA7lNUgQIAAAQIECBAoAQG0KDQIECBAgAABAgQ6BATQDmU1CBAgQIAAAQIESuBvjMBscxjZNU4AAAAASUVORK5CYII=" alt="plot of chunk populacao-recife" />
+<p class="caption">
+plot of chunk populacao-recife
+</p>
+</div>
+<p>O IBGE não estimou a população municipal em 2022 e 2023 (ano do Censo
+e o seguinte); esses anos simplesmente não aparecem — ausência nunca
+vira zero.</p>
+<p>Os códigos IBGE ficam em <code>condepe_localities()</code>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>loc <span class="ot">&lt;-</span> <span class="fu">condepe_localities</span>()</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>loc[<span class="fu">grepl</span>(<span class="st">&quot;Petrolina|Caruaru|Garanhuns&quot;</span>, loc<span class="sc">$</span>nm_municipio), ]</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt;   cd_municipio_ibge nm_municipio</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;             &lt;chr&gt;       </span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 1 2604106           Caruaru     </span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 2 2606002           Garanhuns   </span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 3 2611101           Petrolina</span></span></code></pre></div>
+</div>
+<div id="séries-mensais" class="section level2">
+<h2>Séries mensais</h2>
+<p>Fontes mensais trazem o período duas vezes: em <code>mes</code> e no
+rótulo completo, <code>indicador</code> (<code>&quot;... [MM/AAAA]&quot;</code>).
+Filtre por <code>indicador_base</code>, o rótulo sem o período:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>suape <span class="ot">&lt;-</span> <span class="fu">condepe_series</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="st">&quot;porto_suape_carga&quot;</span>, <span class="st">&quot;Porto de Suape - Carga bruta total&quot;</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2026</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>)</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>suape[, <span class="fu">c</span>(<span class="st">&quot;ano&quot;</span>, <span class="st">&quot;mes&quot;</span>, <span class="st">&quot;indicador&quot;</span>, <span class="st">&quot;valor&quot;</span>, <span class="st">&quot;unidade&quot;</span>)]</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 9 × 5</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;     ano   mes indicador                                       valor unidade</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt; &lt;chr&gt;                                           &lt;dbl&gt; &lt;chr&gt;  </span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; 1  2026     1 Porto de Suape - Carga bruta total [01/2026] 2193515. t      </span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; 2  2026     2 Porto de Suape - Carga bruta total [02/2026] 2084475. t      </span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; 3  2026     3 Porto de Suape - Carga bruta total [03/2026] 2223492. t      </span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; 4  2026     4 Porto de Suape - Carga bruta total [04/2026] 2360768. t      </span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; 5  2026     5 Porto de Suape - Carga bruta total [05/2026] 2403538. t      </span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt; 6  2026     6 Porto de Suape - Carga bruta total [06/2026] 2445490. t      </span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt; 7  2026     7 Porto de Suape - Carga bruta total [07/2026] 2363978. t      </span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt; 8  2026     8 Porto de Suape - Carga bruta total [08/2026] 2726020. t      </span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt; 9  2026     9 Porto de Suape - Carga bruta total [09/2026] 2453353. t</span></span></code></pre></div>
+</div>
+<div id="uma-fonte-inteira-e-as-colunas" class="section level2">
+<h2>Uma fonte inteira e as colunas</h2>
+<p><code>condepe_data()</code> devolve a fonte completa. As 15 colunas
+mantêm os nomes com que o Observatório publica, para que todo resultado
+possa ser rastreado até os arquivos oficiais:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>nasc <span class="ot">&lt;-</span> <span class="fu">condepe_data</span>(<span class="st">&quot;datasus_sinasc&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">names</span>(nasc)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;cd_municipio_ibge&quot; &quot;nm_municipio&quot;      &quot;ano&quot;              </span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;mes&quot;               &quot;indicador&quot;         &quot;indicador_base&quot;   </span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;valor&quot;             &quot;unidade&quot;           &quot;natureza&quot;         </span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; [10] &quot;id_fonte&quot;          &quot;eixo&quot;              &quot;tema&quot;             </span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; [13] &quot;assunto&quot;           &quot;fonte_original&quot;    &quot;arquivo_origem&quot;</span></span></code></pre></div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coluna</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cd_municipio_ibge</code>, <code>nm_municipio</code></td>
+<td>código IBGE (7 dígitos; <code>&quot;26&quot;</code> é o Estado) e nome</td>
+</tr>
+<tr class="even">
+<td><code>ano</code>, <code>mes</code></td>
+<td>ano; mês nas séries mensais (<code>NA</code> nas demais)</td>
+</tr>
+<tr class="odd">
+<td><code>indicador</code>, <code>indicador_base</code></td>
+<td>rótulo completo (com <code>[MM/AAAA]</code> se mensal) e rótulo sem
+o período</td>
+</tr>
+<tr class="even">
+<td><code>valor</code>, <code>unidade</code>, <code>natureza</code></td>
+<td>valor, unidade, <code>estoque</code> ou <code>fluxo</code></td>
+</tr>
+<tr class="odd">
+<td><code>id_fonte</code>, <code>eixo</code>, <code>tema</code>,
+<code>assunto</code></td>
+<td>a fonte e seu lugar no catálogo</td>
+</tr>
+<tr class="even">
+<td><code>fonte_original</code>, <code>arquivo_origem</code></td>
+<td>órgão de origem e o arquivo ou a consulta de onde o valor veio</td>
+</tr>
+</tbody>
+</table>
+<p>Para passar ao formato largo (um indicador por coluna), use
+<code>reshape()</code> ou <code>tidyr::pivot_wider()</code>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>largo <span class="ot">&lt;-</span> <span class="fu">reshape</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="fu">as.data.frame</span>(nasc[nasc<span class="sc">$</span>ano <span class="sc">==</span> <span class="dv">2024</span> <span class="sc">&amp;</span> <span class="fu">grepl</span>(<span class="st">&quot;^Nascidos vivos por residência - (Total|Parto)&quot;</span>, nasc<span class="sc">$</span>indicador_base),</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>                     <span class="fu">c</span>(<span class="st">&quot;nm_municipio&quot;</span>, <span class="st">&quot;indicador_base&quot;</span>, <span class="st">&quot;valor&quot;</span>)]),</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">idvar =</span> <span class="st">&quot;nm_municipio&quot;</span>, <span class="at">timevar =</span> <span class="st">&quot;indicador_base&quot;</span>, <span class="at">direction =</span> <span class="st">&quot;wide&quot;</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>)</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="fu">head</span>(largo)</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt;             nm_municipio valor.Nascidos vivos por residência - Parto cesáreo</span></span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt; 1           Abreu e Lima                                                 499</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; 4  Afogados da Ingazeira                                                 348</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; 7                Afrânio                                                 143</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; 10             Agrestina                                                 221</span></span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt; 13            Água Preta                                                 138</span></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="co">#&gt; 16           Águas Belas                                                 282</span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt;    valor.Nascidos vivos por residência - Parto vaginal</span></span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt; 1                                                  536</span></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt; 4                                                  164</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt; 7                                                   86</span></span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt; 10                                                 113</span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt; 13                                                 176</span></span>
+<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a><span class="co">#&gt; 16                                                 353</span></span>
+<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a><span class="co">#&gt;    valor.Nascidos vivos por residência - Total</span></span>
+<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a><span class="co">#&gt; 1                                         1037</span></span>
+<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a><span class="co">#&gt; 4                                          512</span></span>
+<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a><span class="co">#&gt; 7                                          229</span></span>
+<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a><span class="co">#&gt; 10                                         334</span></span>
+<span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a><span class="co">#&gt; 13                                         314</span></span>
+<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a><span class="co">#&gt; 16                                         635</span></span></code></pre></div>
+</div>
+<div id="cache-espelho-e-falhas" class="section level2">
+<h2>Cache, espelho e falhas</h2>
+<p>Os arquivos são baixados uma vez por versão do catálogo e guardados
+em <code>condepe_cache_dir()</code>, conferidos pelo SHA-256 publicado
+no catálogo; quando sai uma versão nova, os arquivos antigos são
+apagados. O próprio catálogo vale por seis horas
+(<code>refresh = TRUE</code> consulta de novo).</p>
+<p>Os dados vêm do endereço canônico, <a href="https://cf.pe.gov.br/observatorio/dados/atual/" class="uri">https://cf.pe.gov.br/observatorio/dados/atual/</a>. Se ele
+não responder, o pacote lê os mesmos arquivos do espelho no Hugging
+Face, <a href="https://huggingface.co/datasets/mlkwy/observatorio-pernambuco"><code>mlkwy/observatorio-pernambuco</code></a>.
+Se nenhum responder, as funções avisam e devolvem tibbles vazios com as
+colunas documentadas: o script degrada em vez de quebrar.</p>
+</div>
+<div id="citação-e-licença" class="section level2">
+<h2>Citação e licença</h2>
+<p>Os dados são publicados sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY
+4.0</a>: cite a Condepe/Fidem e a versão
+(<code>attr(condepe_catalog(), &quot;citation&quot;)</code>).</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
